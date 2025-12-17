@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>响应式布局设计 | 多设备适配</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            font-size: 2.2rem;
+            color: #6dd5ed;
+        }
+        
+        /* 导航栏 - 桌面端水平布局 */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        
+        /* 主要内容区域 */
+        main {
+            padding: 2rem 0;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(75, 108, 183, 0.9), rgba(24, 40, 72, 0.9)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* 卡片容器 - 使用Flexbox流式布局 */
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(to right, #4b6cb7, #6dd5ed);
+            color: white;
+            padding: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            color: #4b6cb7;
+            margin-bottom: 1rem;
+        }
+        
+        /* 特性展示区域 - 使用CSS Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .feature:hover {
+            background: linear-gradient(to bottom right, #f8f9ff, #eef1ff);
+        }
+        
+        .feature i {
+            font-size: 3rem;
+            color: #4b6cb7;
+            margin-bottom: 1rem;
+        }
+        
+        /* 侧边栏和主内容布局 - 桌面端 */
+        .content-with-sidebar {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .main-content {
+            flex: 3;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar {
+            flex: 1;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar ul {
+            list-style: none;
+        }
+        
+        .sidebar li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .sidebar li:last-child {
+            border-bottom: none;
+        }
+        
+        /* 页脚 */
+        footer {
+            background: #182848;
+            color: white;
+            padding: 3rem 0;
+            margin-top: 2rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: #6dd5ed;
+            font-size: 1.3rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #4b6cb7;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* 响应式设计 - 平板设备 */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .content-with-sidebar {
+                flex-direction: column;
+            }
+            
+            .main-content, .sidebar {
+                flex: 1;
+            }
+        }
+        
+        /* 响应式设计 - 平板小尺寸和大型手机 */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .hero {
+                padding: 3rem 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .cards-container {
+                flex-direction: column;
+            }
+            
+            .card {
+                min-width: 100%;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1.5rem;
+                right: 20px;
+            }
+            
+            .nav-menu {
+                display: none;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            .nav-menu.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            nav a {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding: 12px;
+            }
+        }
+        
+        /* 响应式设计 - 手机设备 */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero {
+                padding: 2rem 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .card-header {
+                font-size: 1.3rem;
+                padding: 1.2rem;
+            }
+            
+            .feature {
+                padding: 1.5rem;
+            }
+            
+            .main-content, .sidebar {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* 窗口尺寸指示器（用于演示） */
+        .size-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4b6cb7;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+        
+        /* 特色元素 */
+        .highlight {
+            background: linear-gradient(120deg, #6dd5ed80 0%, #4b6cb780 100%);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .layout-change-demo {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .layout-visualization {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+            justify-content: center;
+        }
+        
+        .layout-box {
+            flex: 1;
+            min-width: 200px;
+            height: 100px;
+            background: linear-gradient(to right, #4b6cb7, #6dd5ed);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .layout-box:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-laptop-code"></i>
+                    <span>响应式设计</span>
+                </div>
+                
+                <button class="mobile-menu-btn" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav class="nav-menu" id="navMenu">
+                    <ul>
+                        <li><a href="#"><i class="fas fa-home"></i> 首页</a></li>
+                        <li><a href="#"><i class="fas fa-th-large"></i> 布局</a></li>
+                        <li><a href="#"><i class="fas fa-mobile-alt"></i> 设备</a></li>
+                        <li><a href="#"><i class="fas fa-code"></i> 代码</a></li>
+                        <li><a href="#"><i class="fas fa-info-circle"></i> 关于</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h1>响应式网页布局设计</h1>
+                <p>此页面使用<span class="highlight">流式布局(Flexbox)</span>和<span class="highlight">盒布局(CSS Grid)</span>，能够根据不同设备窗口尺寸自动调整布局结构。请尝试调整浏览器窗口大小，观察布局变化。</p>
+                <div class="layout-change-demo">
+                    <h3><i class="fas fa-desktop"></i> 当前布局模式：<span id="layoutMode">桌面端布局</span></h3>
+                    <p>随着窗口尺寸变化，您会看到：</p>
+                    <ul>
+                        <li>导航栏从水平排列变为垂直排列</li>
+                        <li>卡片从并排显示变为垂直堆叠</li>
+                        <li>内容区域与侧边栏从并排变为上下排列</li>
+                        <li>特性展示区域从3列变为2列，最后变为1列</li>
+                    </ul>
+                    
+                    <div class="layout-visualization">
+                        <div class="layout-box">Flex Item 1</div>
+                        <div class="layout-box">Flex Item 2</div>
+                        <div class="layout-box">Flex Item 3</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-mobile-alt card-icon"></i>
+                        <h3>移动设备适配</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>在手机设备上（宽度 ≤ 768px），所有内容区域将垂直堆叠，导航菜单会变为汉堡菜单，卡片会占据整个宽度。</p>
+                        <p>这种设计确保了在小屏幕上也能获得良好的阅读和操作体验。</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-tablet-alt card-icon"></i>
+                        <h3>平板设备适配</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>在平板设备上（宽度 769px - 1024px），内容区域会从3列变为2列，侧边栏会移动到主要内容下方。</p>
+                        <p>导航菜单保持水平排列，但会根据可用空间调整间距。</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-desktop card-icon"></i>
+                        <h3>桌面设备适配</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>在桌面设备上（宽度 ≥ 1025px），所有内容区域充分利用屏幕空间，采用多列布局，侧边栏与主内容并排显示。</p>
+                        <p>导航菜单完全展开，提供最佳的用户浏览体验。</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="features">
+                <div class="feature">
+                    <i class="fas fa-expand-alt"></i>
+                    <h3>流式布局</h3>
+                    <p>使用Flexbox创建灵活的容器，元素可根据可用空间自动调整大小和位置。</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-th"></i>
+                    <h3>网格布局</h3>
+                    <p>使用CSS Grid创建复杂的二维布局，轻松控制行列排列。</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-code"></i>
+                    <h3>媒体查询</h3>
+                    <p>通过CSS媒体查询，根据设备特性应用不同的样式规则。</p>
+                </div>
+            </section>
+            
+            <section class="content-with-sidebar">
+                <div class="main-content">
+                    <h2><i class="fas fa-paint-brush"></i> 响应式设计原则</h2>
+                    <p>响应式网页设计(RWD)是一种网页设计方法，使网站能够在各种设备（从桌面电脑显示器到移动电话）上以合适的方式呈现。</p>
+                    <p>核心原则包括：</p>
+                    <ul>
+                        <li><strong>流动网格</strong>：使用相对单位（如百分比）而不是固定单位（如像素）来定义布局元素。</li>
+                        <li><strong>灵活图片</strong>：图片尺寸也使用相对单位，确保它们在其容器内缩放。</li>
+                        <li><strong>媒体查询</strong>：使用CSS媒体查询根据设备特性（如屏幕宽度）应用不同的样式规则。</li>
+                        <li><strong>移动优先</strong>：首先为移动设备设计，然后逐步增强为更大屏幕的体验。</li>
+                    </ul>
+                    <p>此页面展示了所有这些原则的实际应用。请尝试调整浏览器窗口大小，观察布局如何平滑过渡到不同的配置。</p>
+                </div>
+                
+                <div class="sidebar">
+                    <h3><i class="fas fa-ruler-combined"></i> 布局断点</h3>
+                    <ul>
+                        <li><i class="fas fa-mobile-alt"></i> 手机：≤ 768px</li>
+                        <li><i class="fas fa-tablet-alt"></i> 平板：769px - 1024px</li>
+                        <li><i class="fas fa-laptop"></i> 笔记本：1025px - 1440px</li>
+                        <li><i class="fas fa-desktop"></i> 桌面：≥ 1441px</li>
+                    </ul>
+                    
+                    <h3><i class="fas fa-tools"></i> 使用技术</h3>
+                    <ul>
+                        <li><i class="fab fa-html5"></i> HTML5</li>
+                        <li><i class="fab fa-css3-alt"></i> CSS3 Flexbox & Grid</li>
+                        <li><i class="fas fa-search"></i> 媒体查询</li>
+                        <li><i class="fab fa-js"></i> JavaScript (最小化)</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于此项目</h3>
+                    <p>这是一个展示响应式网页设计的示例页面。它使用纯HTML、CSS和少量JavaScript实现，无需任何框架。</p>
+                    <p>页面布局会根据设备屏幕尺寸自动调整，提供最佳的用户体验。</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>布局特点</h3>
+                    <ul>
+                        <li>流式布局（Flexbox）</li>
+                        <li>网格布局（CSS Grid）</li>
+                        <li>移动优先设计</li>
+                        <li>渐进增强</li>
+                        <li>平滑过渡效果</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>联系与分享</h3>
+                    <p>如果您喜欢这个响应式设计示例，欢迎分享给其他开发者。</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-codepen"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 响应式布局设计示例 | 使用 <i class="fas fa-heart" style="color: #ff4757;"></i> 构建</p>
+            </div>
+        </div>
+    </footer>
+    
+    <div class="size-indicator" id="sizeIndicator">
+        窗口宽度: <span id="widthValue">0</span>px
+    </div>
+
+    <script>
+        // 更新窗口尺寸指示器
+        function updateSizeIndicator() {
+            const width = window.innerWidth;
+            document.getElementById('widthValue').textContent = width;
+            
+            // 更新布局模式显示
+            const layoutMode = document.getElementById('layoutMode');
+            if (width <= 480) {
+                layoutMode.textContent = '超小屏幕布局 (手机)';
+            } else if (width <= 768) {
+                layoutMode.textContent = '小屏幕布局 (大手机/小平板)';
+            } else if (width <= 1024) {
+                layoutMode.textContent = '中等屏幕布局 (平板)';
+            } else {
+                layoutMode.textContent = '大屏幕布局 (桌面)';
+            }
+        }
+        
+        // 移动菜单切换
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+            
+            // 切换菜单图标
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.replace('fa-bars', 'fa-times');
+            } else {
+                icon.classList.replace('fa-times', 'fa-bars');
+            }
+        });
+        
+        // 窗口大小改变时更新指示器
+        window.addEventListener('resize', updateSizeIndicator);
+        
+        // 初始加载时更新指示器
+        window.addEventListener('load', updateSizeIndicator);
+        
+        // 初始调用
+        updateSizeIndicator();
+    </script>
+</body>
+</html>
